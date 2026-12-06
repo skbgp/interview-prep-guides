@@ -203,6 +203,7 @@ body.lb-open { overflow: hidden; }
   :root { --pad: 24px; }
   body { font-size: 17.5px; }
   .cards { grid-template-columns: 1fr 1fr; }
+  .cards .card:first-child { grid-column: 1 / -1; }
   .diagram, .code, .table-wrap { margin-inline: 0; }
   .table-wrap { padding: 0; }
   .diagram img { border: 1px solid var(--line); border-radius: 12px; }
