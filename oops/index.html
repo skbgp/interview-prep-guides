@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OOPs in C++ — Simple Interview Guide</title>
+<meta name="description" content="The four pillars, constructors and deep copy, inheritance and the diamond problem, virtual functions and the vtable, smart pointers, and predict-the-output questions, all tested.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>try{var t=localStorage.getItem('prep-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=62fc08eb">
+
+</head>
+<body class="guide">
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="icon-btn" href="../" aria-label="All guides">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <span class="topbar-title">OOPs in C++</span>
+  <button type="button" class="icon-btn theme-btn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+  <button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Contents</span></button>
+</header>
+<div class="scrim" hidden></div>
+<nav id="toc" class="toc" aria-label="Contents">
+  <div class="toc-head"><strong>Contents</strong><button type="button" class="icon-btn toc-close" aria-label="Close contents">✕</button></div>
+  <ol><li><a href="#start-here-what-fresher-interviews-ask-about-oops">Start here: what fresher interviews ask about OOPs</a></li>
+<li><a href="#oop1-classes-and-objects">OOP1. Classes and objects</a></li>
+<li><a href="#oop2-constructors-and-destructors">OOP2. Constructors and destructors</a></li>
+<li><a href="#oop3-encapsulation-and-abstraction">OOP3. Encapsulation and abstraction</a></li>
+<li><a href="#oop4-inheritance">OOP4. Inheritance</a></li>
+<li><a href="#oop5-polymorphism">OOP5. Polymorphism</a></li>
+<li><a href="#oop6-static-const-friend-and-other-keywords">OOP6. Static, const, friend and other keywords</a></li>
+<li><a href="#oop7-memory-and-smart-pointers">OOP7. Memory and smart pointers</a></li>
+<li><a href="#oop8-predict-the-output-questions">OOP8. Predict-the-output questions</a></li>
+<li><a href="#quick-fire-questions">Quick-fire questions</a></li>
+<li><a href="#study-plan-and-last-day-checklist">Study plan and last-day checklist</a></li></ol>
+  <a class="toc-other" href="../">← All guides</a>
+</nav>
+<main class="doc" id="top">
+  <div class="doc-head">
+    <p class="kicker">OOP · C++</p>
+    <h1>OOPs in C++ — Simple Interview Guide</h1>
+    <p class="meta">11 sections · 6 diagrams · about 40 min read · updated 6 Dec 2026</p>
+  </div>
+<h2 id="start-here-what-fresher-interviews-ask-about-oops">Start here: what fresher interviews ask about OOPs</h2>
+<p>OOPs (object-oriented programming) comes up in almost every fresher SDE interview, usually next to OS, DBMS and CN. Interviewers want each idea in simple words plus a tiny C++ example, and they love &quot;predict the output&quot; questions.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Topic</th><th>Most asked</th><th>A typical question</th></tr></thead><tbody><tr><td>The four pillars</td><td>Encapsulation, abstraction, inheritance, polymorphism</td><td>&quot;Explain the four pillars with a real example.&quot;</td></tr><tr><td>Constructors</td><td>Copy constructor, shallow vs deep copy, destructor order</td><td>&quot;Why does a class with a pointer need its own copy constructor?&quot;</td></tr><tr><td>Polymorphism</td><td>Overloading vs overriding, virtual functions, vtable</td><td>&quot;How does a virtual function call find the right function?&quot;</td></tr><tr><td>Inheritance</td><td>Types, access modes, the diamond problem</td><td>&quot;What is the diamond problem, and how does C++ fix it?&quot;</td></tr><tr><td>Memory</td><td>Stack vs heap, leaks, smart pointers, virtual destructor</td><td>&quot;unique_ptr vs shared_ptr?&quot;</td></tr></tbody></table></div>
+<p>The guide has eight sections, OOP1 to OOP8, then quick-fire questions and a study plan. Every C++ program was compiled with g++ in C++17 mode with warnings on, then run; each output shown is the real one. The code stays small on purpose: one idea per program, clear names, and comments in plain English.</p>
+<h2 id="oop1-classes-and-objects">OOP1. Classes and objects</h2>
+<p>A <strong>class</strong> is a blueprint, and an <strong>object</strong> is a real thing built from it. The class Student says every student has a name and marks; asha and ravi are two objects, each with its own copy of that data.</p>
+<figure class="diagram"><a class="zoom" href="../img/oops/01.png" aria-label="Open diagram full screen: class vs object · 1 class, 2 objects"><img src="../img/oops/01.png" alt="class vs object · 1 class, 2 objects" width="672" height="275" loading="lazy" decoding="async"></a><figcaption>class vs object · 1 class, 2 objects<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
+<p>The class is written once; every object made from it carries its own name and marks.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="c1">// A class is a blueprint: it says what every student has and can do.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span><span class="w">                       </span><span class="c1">// hidden: only Student's own functions can touch these</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">marks</span><span class="p">;</span>
+
+<span class="k">public</span><span class="o">:</span><span class="w">                        </span><span class="c1">// open: anyone can call these</span>
+<span class="w">    </span><span class="n">Student</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">studentName</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">studentMarks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">studentName</span><span class="p">;</span>
+<span class="w">        </span><span class="n">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">studentMarks</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">addBonus</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">bonus</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">marks</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">bonus</span><span class="p">;</span><span class="w">  </span><span class="c1">// "this" points to the object that called the function</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" has "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" marks</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Student</span><span class="w"> </span><span class="n">asha</span><span class="p">(</span><span class="s">"Asha"</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">);</span><span class="w">  </span><span class="c1">// an object: one real student built from the blueprint</span>
+<span class="w">    </span><span class="n">Student</span><span class="w"> </span><span class="n">ravi</span><span class="p">(</span><span class="s">"Ravi"</span><span class="p">,</span><span class="w"> </span><span class="mi">65</span><span class="p">);</span><span class="w">  </span><span class="c1">// another object, with its own name and marks</span>
+
+<span class="w">    </span><span class="n">asha</span><span class="p">.</span><span class="n">addBonus</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span><span class="w">          </span><span class="c1">// changes only Asha's marks</span>
+<span class="w">    </span><span class="n">asha</span><span class="p">.</span><span class="n">show</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ravi</span><span class="p">.</span><span class="n">show</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// asha.marks = 100;       // compile error: marks is private</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Asha has 85 marks
+Ravi has 65 marks</code></pre></div>
+<p><strong>Members.</strong> The data inside a class (name, marks) are <strong>data members</strong>, also called attributes. The functions inside it (addBonus, show) are <strong>member functions</strong>, also called methods. Every object gets its own data, but all objects share one copy of the functions&#39; code.</p>
+<p><strong>Access specifiers</strong> decide who may touch a member.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Specifier</th><th>Who can use it</th><th>Typical use</th></tr></thead><tbody><tr><td>private</td><td>Only the class&#39;s own functions (and its friends, OOP6)</td><td>The data</td></tr><tr><td>protected</td><td>The class and the classes that inherit from it</td><td>Data a child class needs</td></tr><tr><td>public</td><td>Everyone</td><td>The functions others call</td></tr></tbody></table></div>
+<p>Uncommenting <code>asha.marks = 100;</code> fails to compile with: <code>&#39;int Student::marks&#39; is private within this context</code>.</p>
+<p><strong>The this pointer.</strong> Inside a member function, <code>this</code> points to the object that called it. When <code>asha.addBonus(5)</code> runs, <code>this</code> points to asha, so <code>this-&gt;marks</code> is Asha&#39;s marks. It is also handy when a parameter has the same name as a member: <code>this-&gt;marks = marks;</code>. Static functions have no <code>this</code> (OOP6).</p>
+<p><strong>struct vs class.</strong> In C++ they are almost the same. The only difference is the default: in a struct, members and base classes are public unless you say otherwise; in a class, they are private. By habit, people use struct for plain data (a Point) and class for objects with rules.</p>
+<p><strong>How big is an object?</strong> Its data members plus some padding; the functions take no space inside the object. An empty class still takes 1 byte, so that two different objects never share an address. A class with a virtual function gets one extra hidden pointer (OOP5).</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Empty</span><span class="w"> </span><span class="p">{};</span><span class="w">                    </span><span class="c1">// no data at all</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="c1">// struct: members are public by default</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">                       </span><span class="c1">// fine, x is public</span>
+<span class="w">    </span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Empty: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Empty</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" byte</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Point: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Point</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" bytes</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Point is ("</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">")</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output (on a normal 64-bit machine, where an int is 4 bytes):</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Empty: 1 byte
+Point: 8 bytes
+Point is (3, 4)</code></pre></div>
+<h2 id="oop2-constructors-and-destructors">OOP2. Constructors and destructors</h2>
+<p>A <strong>constructor</strong> runs automatically when an object is created and sets it up. It has the same name as the class and no return type. A <strong>destructor</strong> (<code>~Box</code>) runs automatically when the object goes away and cleans up: it frees memory, closes files, releases locks.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Constructor</th><th>When it runs</th><th>Example</th></tr></thead><tbody><tr><td>Default</td><td>You give no values</td><td><code>Box a;</code></td></tr><tr><td>Parameterized</td><td>You pass values</td><td><code>Box b(&quot;big&quot;, 5);</code></td></tr><tr><td>Copy</td><td>A new object is made from an existing one</td><td><code>Box c = b;</code> or <code>Box c(b);</code></td></tr><tr><td>Move (C++11)</td><td>A new object takes over a temporary&#39;s resources instead of copying them</td><td><code>Box d = std::move(c);</code></td></tr></tbody></table></div>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Box</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// Default constructor: runs when you give no values.</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="s">"plain"</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Made "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Parameterized constructor: you pass the values.</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">boxName</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">boxLength</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">boxName</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">boxLength</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Made "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Copy constructor: builds a new box from an existing one.</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Box</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"-copy"</span><span class="p">),</span><span class="w"> </span><span class="n">length</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Copied "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" into "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Destructor: runs automatically when the object goes away.</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Box</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Destroyed "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Box</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">               </span><span class="c1">// default constructor</span>
+<span class="w">    </span><span class="n">Box</span><span class="w"> </span><span class="n">b</span><span class="p">(</span><span class="s">"big"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w">     </span><span class="c1">// parameterized constructor</span>
+<span class="w">    </span><span class="n">Box</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">           </span><span class="c1">// copy constructor: c is created from b</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"End of main</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span><span class="w">                        </span><span class="c1">// destructors run now, in reverse order: c, b, a</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Made plain
+Made big
+Copied big into big-copy
+End of main
+Destroyed big-copy
+Destroyed big
+Destroyed plain</code></pre></div>
+<p><strong>Rules to remember.</strong></p>
+<ul><li><p>If you write no constructor, the compiler makes a default one. Once you write any constructor, it stops doing that; ask for it back with <code>Box() = default;</code>.</p></li><li><p>Objects are destroyed in the reverse order they were made: last made, first destroyed.</p></li><li><p>Constructors can be overloaded (many versions). A class has exactly one destructor, and it takes no arguments.</p></li><li><p>The <strong>initializer list</strong> (<code>: name(boxName), length(boxLength)</code>) sets members before the body runs. You must use it for const members, reference members, and members or base classes that have no default constructor. Members are set in the order they are declared in the class, not the order you list them.</p></li></ul>
+<p><strong>When is the copy constructor called?</strong> When you create an object from another (<code>Box c = b;</code>), when you pass an object to a function by value, and when a function returns an object by value (the compiler often skips that last copy; this is called copy elision).</p>
+<p><strong>Why must the copy constructor take <code>const Box&amp;</code>?</strong> If it took the box by value, passing the argument would itself need a copy, which would call the copy constructor again, forever. The compiler refuses it: <code>invalid constructor; you probably meant &#39;Box (const Box&amp;)&#39;</code>.</p>
+<p><strong>Copy constructor vs copy assignment.</strong> <code>Box c = b;</code> creates c, so it calls the copy constructor. <code>c = b;</code> on a c that already exists calls the copy assignment operator (<code>operator=</code>).</p>
+<p><strong>Shallow vs deep copy.</strong> The copy the compiler writes for you copies each member as it is. For a pointer member, that copies the address, not the data behind it, so two objects end up sharing one piece of memory: a <strong>shallow copy</strong>. A <strong>deep copy</strong> gives the new object its own memory with the same value.</p>
+<figure class="diagram"><a class="zoom" href="../img/oops/02.png" aria-label="Open diagram full screen: shallow vs deep copy · after s2 and d2 are set to 99"><img src="../img/oops/02.png" alt="shallow vs deep copy · after s2 and d2 are set to 99" width="672" height="297" loading="lazy" decoding="async"></a><figcaption>shallow vs deep copy · after s2 and d2 are set to 99<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
+<p>In the shallow copy both pointers lead to one int, so a change through s2 shows up in s1; in the deep copy d1 keeps its 10.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="c1">// No copy constructor written, so the compiler's default one copies the pointer only.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ShallowBox</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ShallowBox</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="c1">// Rule of three: destructor, copy constructor and copy assignment, written together.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DeepBox</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">DeepBox</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">DeepBox</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DeepBox</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// copy constructor</span>
+<span class="w">        </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">(</span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">value</span><span class="p">);</span><span class="w">           </span><span class="c1">// new memory, same number</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">DeepBox</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DeepBox</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// copy assignment: a = b</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// skip a = a</span>
+<span class="w">            </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">other</span><span class="p">.</span><span class="n">value</span><span class="p">;</span><span class="w">               </span><span class="c1">// copy the number, keep our own memory</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">DeepBox</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">                 </span><span class="c1">// each box frees only its own memory</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ShallowBox</span><span class="w"> </span><span class="n">s1</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ShallowBox</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span><span class="w">          </span><span class="c1">// shallow copy: both point to the SAME int</span>
+<span class="w">    </span><span class="o">*</span><span class="n">s2</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Shallow: s1 = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">s1</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">DeepBox</span><span class="w"> </span><span class="n">d1</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="n">DeepBox</span><span class="w"> </span><span class="n">d2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d1</span><span class="p">;</span><span class="w">             </span><span class="c1">// deep copy: d2 gets its own int</span>
+<span class="w">    </span><span class="o">*</span><span class="n">d2</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Deep: d1 = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">d1</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">value</span><span class="p">;</span><span class="w">             </span><span class="c1">// the two shallow boxes share one int: free it once</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Shallow: s1 = 99
+Deep: d1 = 10</code></pre></div>
+<p>Changing s2 changed s1, because they share one int. Worse, if ShallowBox also had a destructor that deletes <code>value</code>, both objects would delete the same int when they go away. That is a <strong>double free</strong>, which can crash the program; AddressSanitizer reports it as &quot;attempting double-free&quot;.</p>
+<p><strong>Rule of three.</strong> If a class needs its own destructor, copy constructor or copy assignment, it almost always needs all three, usually because it owns a raw pointer. C++11 adds the move constructor and move assignment, making it the <strong>rule of five</strong>. Better still is the <strong>rule of zero</strong>: keep resources in <code>std::string</code>, <code>std::vector</code> or smart pointers (OOP7), and the versions the compiler writes are already correct.</p>
+<h2 id="oop3-encapsulation-and-abstraction">OOP3. Encapsulation and abstraction</h2>
+<p>Encapsulation keeps an object&#39;s data private and lets others change it only through safe functions. Abstraction shows only what an object does and hides how it does it. These are two of the <strong>four pillars of OOP</strong>; inheritance (OOP4) and polymorphism (OOP5) are the other two.</p>
+<p><strong>Encapsulation</strong> means putting the data and the functions that work on it into one class, and keeping the data private. Here nobody can set a negative or made-up balance; the only way in is deposit and withdraw, which check the rules.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BankAccount</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                 </span><span class="c1">// nobody outside can change this directly</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">deposit</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Deposit must be positive</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">withdraw</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">balance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// the class protects its own rule</span>
+<span class="w">            </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Not enough money</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">getBalance</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// read-only access to the private data</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">BankAccount</span><span class="w"> </span><span class="n">account</span><span class="p">;</span>
+<span class="w">    </span><span class="n">account</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="n">account</span><span class="p">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">1500</span><span class="p">);</span><span class="w">          </span><span class="c1">// refused</span>
+<span class="w">    </span><span class="n">account</span><span class="p">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Balance: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">account</span><span class="p">.</span><span class="n">getBalance</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// account.balance = 1000000;    // compile error: balance is private</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Not enough money
+Balance: 700</code></pre></div>
+<p>Two gains: the data can never break the class&#39;s rules, and you can change how the class stores things inside without breaking any code that uses it. Functions like getBalance are called <strong>getters</strong>; ones that change a value through a check are <strong>setters</strong>.</p>
+<p><strong>Abstraction</strong> means the user sees only the essentials. You drive a car with a steering wheel and pedals without knowing how the engine works. In C++, abstraction is built with <strong>abstract classes</strong> and <strong>pure virtual functions</strong>.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="c1">// Abstract class: it has at least one pure virtual function, so no object of it can exist.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// "= 0" means: every real shape must write this</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Shape</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Circle</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">radius</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Circle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">radius</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">3.14159</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">radius</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rectangle</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Rectangle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">width</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">height</span><span class="p">(</span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">area</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">height</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Shape s;                         // compile error: Shape is abstract</span>
+<span class="w">    </span><span class="n">Circle</span><span class="w"> </span><span class="n">circle</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Rectangle</span><span class="w"> </span><span class="n">rectangle</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">shapes</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="o">&amp;</span><span class="n">circle</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rectangle</span><span class="p">};</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Shape</span><span class="o">*</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">shapes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">shape</span><span class="o">-&gt;</span><span class="n">area</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">  </span><span class="c1">// the caller only knows "it has an area"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Output (cout prints 6 significant digits by default):</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>12.5664
+12</code></pre></div>
+<p><strong>Points interviewers check.</strong></p>
+<ul><li><p>A <strong>pure virtual function</strong> ends in <code>= 0</code>. A class with at least one is <strong>abstract</strong>: you cannot create an object of it. <code>Shape s;</code> fails with <code>cannot declare variable &#39;s&#39; to be of abstract type &#39;Shape&#39;</code>.</p></li><li><p>A child class that does not write every pure virtual function is still abstract.</p></li><li><p>You can still have pointers and references to an abstract class. That is how it is used: the loop above works with any Shape.</p></li><li><p>C++ has no <code>interface</code> keyword. A class with only pure virtual functions (plus a virtual destructor) plays that role. Java and C# have a real <code>interface</code> keyword.</p></li></ul>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Abstract class</th><th>Interface (pure abstract class)</th></tr></thead><tbody><tr><td>Data members</td><td>Allowed</td><td>None</td></tr><tr><td>Functions with a body</td><td>Allowed</td><td>None, only pure virtual ones</td></tr><tr><td>Constructors</td><td>Allowed</td><td>Not needed</td></tr><tr><td>Use</td><td>Share some common code, force the rest</td><td>A pure contract: &quot;you must be able to do these things&quot;</td></tr></tbody></table></div>
+<p><strong>Encapsulation vs abstraction (a classic question).</strong></p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Encapsulation</th><th>Abstraction</th></tr></thead><tbody><tr><td>What it hides</td><td>The data inside an object</td><td>The details of how something works</td></tr><tr><td>Question it answers</td><td>Who may touch this data?</td><td>What does the user need to know?</td></tr><tr><td>C++ tools</td><td>private and protected members, public functions</td><td>Abstract classes, pure virtual functions</td></tr><tr><td>Example</td><td>balance changes only through deposit and withdraw</td><td>Callers use area() without knowing each shape&#39;s formula</td></tr></tbody></table></div>
+<h2 id="oop4-inheritance">OOP4. Inheritance</h2>
+<p>Inheritance lets a new class (the <strong>child</strong> or derived class) reuse and extend an existing class (the <strong>parent</strong> or base class). It models an <strong>IS-A</strong> relationship: a Car is a Vehicle. When &quot;is a&quot; does not fit, use <strong>composition</strong>, a HAS-A relationship: a Car has an Engine, so Engine is a member, not a parent.</p>
+<p>There are five types: single, multilevel, multiple, hierarchical, and hybrid (a mix, such as the diamond below). C++ allows multiple inheritance of classes; Java allows it only through interfaces.</p>
+<figure class="diagram"><a class="zoom" href="../img/oops/03.png" aria-label="Open diagram full screen: types of inheritance · 5 shapes"><img src="../img/oops/03.png" alt="types of inheritance · 5 shapes" width="672" height="258" loading="lazy" decoding="async"></a><figcaption>types of inheritance · 5 shapes<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
+<p>Each line joins a parent (above) to a child (below); the hybrid shape on the right is the diamond explained at the end of this section.</p>
+<p><strong>Access modes.</strong> The word after the colon (<code>class Car : public Vehicle</code>) decides how the parent&#39;s members look from outside the child.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Member in parent</th><th>public inheritance</th><th>protected inheritance</th><th>private inheritance</th></tr></thead><tbody><tr><td>public</td><td>stays public</td><td>becomes protected</td><td>becomes private</td></tr><tr><td>protected</td><td>stays protected</td><td>stays protected</td><td>becomes private</td></tr><tr><td>private</td><td>hidden from the child</td><td>hidden from the child</td><td>hidden from the child</td></tr></tbody></table></div>
+<p>Private members are still inside the child object; the child just cannot touch them directly. If you leave the word out, a class inherits privately and a struct publicly. In practice, almost all inheritance is public. Through private inheritance, outside code cannot reach the parent&#39;s public members: <code>&#39;int Base::pub&#39; is inaccessible within this context</code>.</p>
+<p><strong>Constructor and destructor order.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Vehicle</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Vehicle</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Vehicle built</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Vehicle</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Vehicle scrapped</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Vehicle</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// Car IS-A Vehicle</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Car</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Car built</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Car</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Car scrapped</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Car</span><span class="w"> </span><span class="n">myCar</span><span class="p">;</span><span class="w">                         </span><span class="c1">// parent first, then child</span>
+<span class="p">}</span><span class="w">                                      </span><span class="c1">// child destroyed first, then parent</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Vehicle built
+Car built
+Car scrapped
+Vehicle scrapped</code></pre></div>
+<p>The parent is built first because the child may use the parent&#39;s parts while it builds itself; destruction runs in reverse. To pass values to the parent&#39;s constructor, call it in the initializer list: <code>Car(int wheels) : Vehicle(wheels) {}</code>. Constructors, the destructor and friendship are not inherited (C++11 can bring constructors in with <code>using Vehicle::Vehicle;</code>).</p>
+<p><strong>The diamond problem.</strong> Copier inherits from Printer and Scanner, and both inherit from Device. Normally a Copier would then hold two Device parts. &quot;Device part made&quot; prints twice, and <code>copier.id</code> does not compile: <code>request for member &#39;id&#39; is ambiguous</code>, because the compiler cannot tell which of the two ids you mean. The fix is <strong>virtual inheritance</strong>: Printer and Scanner both say <code>virtual public Device</code>, and the Copier holds one shared Device part.</p>
+<figure class="diagram"><a class="zoom" href="../img/oops/04.png" aria-label="Open diagram full screen: the diamond problem · inside a Copier object"><img src="../img/oops/04.png" alt="the diamond problem · inside a Copier object" width="672" height="293" loading="lazy" decoding="async"></a><figcaption>the diamond problem · inside a Copier object<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
+<p>Without virtual, the Printer and Scanner parts each bring their own Device part; with virtual inheritance they point to one shared Device part.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Device</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Device</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Device part made</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="c1">// "virtual" here means: share ONE Device part with any other class that also says virtual.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Printer</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="p">{};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Scanner</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Copier</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Printer</span><span class="p">,</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Scanner</span><span class="w"> </span><span class="p">{};</span><span class="w">   </span><span class="c1">// multiple inheritance</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Copier</span><span class="w"> </span><span class="n">copier</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"id = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">copier</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">           </span><span class="c1">// only one id, so no confusion</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Device part made
+id = 7</code></pre></div>
+<p>With virtual inheritance, the last class in the chain (Copier) builds the shared Device part itself, so the Device constructor runs once.</p>
+<h2 id="oop5-polymorphism">OOP5. Polymorphism</h2>
+<p>Polymorphism means &quot;many forms&quot;: the same call does different things depending on the types involved. <strong>Compile-time</strong> polymorphism is decided by the compiler (overloading). <strong>Run-time</strong> polymorphism is decided while the program runs (virtual functions and overriding).</p>
+<p><strong>Compile-time: overloading.</strong> Several functions share one name but take different parameters, and the compiler picks one from the arguments. Operators can be overloaded the same way.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="c1">// Function overloading: same name, different parameters. Picked at compile time.</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">           </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Operator overloading: teach + and &lt;&lt; to work with our own type.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Point</span><span class="w"> </span><span class="k">operator</span><span class="o">+</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">y</span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="p">(</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"("</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">")"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">        </span><span class="c1">// int version</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">    </span><span class="c1">// double version</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">     </span><span class="c1">// three-argument version</span>
+
+<span class="w">    </span><span class="n">Point</span><span class="w"> </span><span class="n">a</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="n">b</span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">};</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">            </span><span class="c1">// uses our operator+ and operator&lt;&lt;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>5
+4
+6
+(4, 6)</code></pre></div>
+<p>Overloads must differ in the number or types of parameters; a different return type alone is not enough. Adding <code>double area(int)</code> next to <code>int area(int)</code> fails with <code>ambiguating new declaration of &#39;double area(int)&#39;</code>. A few operators cannot be overloaded: <code>::</code>, <code>.</code>, <code>.*</code>, <code>?:</code> and <code>sizeof</code>.</p>
+<p><strong>Run-time: overriding with virtual.</strong> A child writes its own version of a parent&#39;s virtual function. A call through a parent pointer or reference then runs the version of the real object.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Animal</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">speak</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Some sound</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// virtual: decided at run time</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">eat</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Animal eats</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">            </span><span class="c1">// not virtual: decided at compile time</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Animal</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Animal</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">speak</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Woof</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// overriding</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">eat</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Dog eats</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">               </span><span class="c1">// only hides Animal::eat</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Dog</span><span class="w"> </span><span class="n">dog</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Animal</span><span class="o">*</span><span class="w"> </span><span class="n">pet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dog</span><span class="p">;</span><span class="w">     </span><span class="c1">// a parent pointer to a child object</span>
+
+<span class="w">    </span><span class="n">pet</span><span class="o">-&gt;</span><span class="n">speak</span><span class="p">();</span><span class="w">           </span><span class="c1">// virtual: looks at the real object, a Dog</span>
+<span class="w">    </span><span class="n">pet</span><span class="o">-&gt;</span><span class="n">eat</span><span class="p">();</span><span class="w">             </span><span class="c1">// not virtual: looks at the pointer type, Animal</span>
+
+<span class="w">    </span><span class="n">Animal</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dog</span><span class="p">;</span><span class="w">      </span><span class="c1">// object slicing: only the Animal part is copied</span>
+<span class="w">    </span><span class="n">copy</span><span class="p">.</span><span class="n">speak</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Woof
+Animal eats
+Some sound</code></pre></div>
+<p>Run-time polymorphism needs three things: a virtual function, a child that overrides it, and a call through a pointer or reference to the parent. The last line shows <strong>object slicing</strong>: <code>Animal copy = dog;</code> copies only the Animal part, so the copy is a plain Animal and says &quot;Some sound&quot;. That is why objects used through a parent type are passed by pointer or reference, never by value.</p>
+<p><strong>Overloading vs overriding (very common question).</strong></p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Where</td><td>In the same scope (one class or namespace)</td><td>Between a parent and a child class</td></tr><tr><td>Signature</td><td>Same name, different parameters</td><td>Same name, same parameters</td></tr><tr><td>Decided</td><td>At compile time</td><td>At run time (needs virtual)</td></tr><tr><td>Also called</td><td>Static or compile-time polymorphism</td><td>Dynamic or run-time polymorphism</td></tr><tr><td>Example</td><td>add(int, int) and add(double, double)</td><td>Dog::speak replacing Animal::speak</td></tr></tbody></table></div>
+<p><strong>How a virtual call finds the right function: the vtable and vptr.</strong> Every major compiler does it this way (the C++ standard does not demand it, but interviewers expect this answer).</p>
+<ol><li><p>For each class that has virtual functions, the compiler builds one hidden table, the <strong>vtable</strong>: the addresses of that class&#39;s versions of its virtual functions. Dog&#39;s vtable lists Dog::speak; Animal&#39;s lists Animal::speak.</p></li><li><p>Every object of such a class carries a hidden pointer, the <strong>vptr</strong>, which the constructor points at its class&#39;s vtable. That pointer makes the object 8 bytes bigger on a 64-bit machine (OOP8).</p></li><li><p><code>pet-&gt;speak()</code> becomes: go to the object, read its vptr, open that vtable, and call the function in the speak slot. The cost is one extra pointer hop per call, and the compiler usually cannot inline a virtual call.</p></li></ol>
+<figure class="diagram"><a class="zoom" href="../img/oops/05.png" aria-label="Open diagram full screen: vtable and vptr · how pet-&gt;speak() reaches Dog::speak"><img src="../img/oops/05.png" alt="vtable and vptr · how pet-&gt;speak() reaches Dog::speak" width="672" height="357" loading="lazy" decoding="async"></a><figcaption>vtable and vptr · how pet-&gt;speak() reaches Dog::speak<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
+<p>The pointer&#39;s type is Animal*, but the call goes through the Dog object&#39;s own vptr, so it lands on Dog::speak.</p>
+<p><strong>override and final.</strong> <code>override</code> asks the compiler to check that you really override something. Forget the const and it fails: <code>&#39;void Dog::speak()&#39; marked &#39;override&#39;, but does not override</code>. <code>final</code> stops further overriding or inheriting: after <code>class Dog final</code>, writing <code>class Puppy : public Dog</code> fails with <code>cannot derive from &#39;final&#39; base &#39;Dog&#39; in derived type &#39;Puppy&#39;</code>.</p>
+<p><strong>Virtual destructor.</strong> Deleting a child object through a parent pointer whose destructor is not virtual is undefined behaviour. In practice only the parent&#39;s destructor runs, so the child&#39;s cleanup is skipped.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Base</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Base destructor</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// NOT virtual: a bug waiting to happen</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">buffer</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Derived</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Derived</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">buffer</span><span class="p">;</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Derived destructor</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Base</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Derived</span><span class="p">();</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">p</span><span class="p">;</span><span class="w">    </span><span class="c1">// only ~Base runs here, so buffer leaks</span>
+<span class="p">}</span></code></pre></div>
+<p>Output (AddressSanitizer also flags this delete as an error):</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Base destructor</code></pre></div>
+<p>The fix is one word: <code>virtual ~Base()</code>. Then the same program prints both lines, child first:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Derived destructor
+Base destructor</code></pre></div>
+<p>Rule: a class that is meant to be a parent, and has virtual functions, should have a virtual destructor.</p>
+<p><strong>Can a constructor be virtual?</strong> No. While a constructor runs, the object is still being built, and the constructor itself is what sets the vptr, so there is nothing to dispatch on yet. To copy an object without knowing its exact type, give the parent a virtual <code>clone()</code> function instead. Calling a virtual function inside a constructor runs the current class&#39;s version, not the child&#39;s (OOP8).</p>
+<h2 id="oop6-static-const-friend-and-other-keywords">OOP6. Static, const, friend and other keywords</h2>
+<p>These keywords change who owns a member, who may change it and who may see it. The one program below shows static, const and friend together.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Player</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">                 </span><span class="c1">// ONE copy shared by all players</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Player</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">playerName</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">playerName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">count</span><span class="o">++</span><span class="p">;</span><span class="w">                      </span><span class="c1">// every new player adds to the shared count</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">howMany</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// static function: call it without any object</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">                 </span><span class="c1">// it has no "this", so it cannot read name or score</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">getScore</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// const function: promises not to change the object</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">score</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">addPoints</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">points</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// not const: it changes score</span>
+<span class="w">        </span><span class="n">score</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">points</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">printReport</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Player</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">);</span><span class="w">   </span><span class="c1">// a friend may read private members</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">Player</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                </span><span class="c1">// the static member is defined once, outside the class</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">printReport</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Player</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" scored "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">score</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w">   </span><span class="c1">// allowed: printReport is a friend</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Player</span><span class="w"> </span><span class="n">asha</span><span class="p">(</span><span class="s">"Asha"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Player</span><span class="w"> </span><span class="n">ravi</span><span class="p">(</span><span class="s">"Ravi"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">asha</span><span class="p">.</span><span class="n">addPoints</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Players: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Player</span><span class="o">::</span><span class="n">howMany</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Player</span><span class="o">&amp;</span><span class="w"> </span><span class="n">viewer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">asha</span><span class="p">;</span><span class="w">      </span><span class="c1">// a const reference can call only const functions</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Asha's score: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">viewer</span><span class="p">.</span><span class="n">getScore</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// viewer.addPoints(5);           // compile error: addPoints is not const</span>
+
+<span class="w">    </span><span class="n">printReport</span><span class="p">(</span><span class="n">asha</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printReport</span><span class="p">(</span><span class="n">ravi</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Players: 2
+Asha&#x27;s score: 10
+Asha scored 10
+Ravi scored 0</code></pre></div>
+<p>Calling <code>viewer.addPoints(5)</code> on the const reference fails with <code>passing &#39;const Player&#39; as &#39;this&#39; argument discards qualifiers</code>.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Keyword</th><th>What it means</th><th>Remember</th></tr></thead><tbody><tr><td>static data member</td><td>One copy shared by every object of the class</td><td>Define it once outside the class: <code>int Player::count = 0;</code></td></tr><tr><td>static member function</td><td>Belongs to the class, not to an object</td><td>Call it as <code>Player::howMany()</code>; no <code>this</code>, so it sees only static members</td></tr><tr><td>static local variable</td><td>Made once, keeps its value between calls</td><td>Used for counters and &quot;do this only once&quot;</td></tr><tr><td>const member function</td><td>Promises not to change the object</td><td>const objects and const references can call only these</td></tr><tr><td>friend</td><td>A function or class that may read private members</td><td>Friendship is given, not taken; it is not inherited or mutual</td></tr><tr><td>explicit</td><td>Stops a one-argument constructor from converting silently</td><td>Avoids surprise conversions like <code>walk(5)</code></td></tr><tr><td>inline</td><td>A hint to paste the function body where it is called</td><td>Functions written inside the class are inline by default</td></tr><tr><td>virtual, override, final</td><td>Run-time polymorphism and its checks</td><td>See OOP5</td></tr></tbody></table></div>
+<p><strong>A static local variable</strong> in a normal function:</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">nextTicket</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// made once, keeps its value between calls</span>
+<span class="w">    </span><span class="n">ticket</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ticket</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Ticket "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">nextTicket</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Ticket 1
+Ticket 2
+Ticket 3</code></pre></div>
+<p><strong>explicit</strong> in one line: with <code>explicit Meters(int v)</code>, writing <code>walk(5)</code> for a function that takes Meters fails with <code>could not convert &#39;5&#39; from &#39;int&#39; to &#39;Meters&#39;</code>. You must write <code>walk(Meters(5))</code>, which says what you mean.</p>
+<h2 id="oop7-memory-and-smart-pointers">OOP7. Memory and smart pointers</h2>
+<p>Local objects live on the <strong>stack</strong> and are freed automatically. Objects made with <code>new</code> live on the <strong>heap</strong> and stay until someone calls <code>delete</code>. Smart pointers call that delete for you, which removes most leaks and double frees.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Stack</th><th>Heap</th></tr></thead><tbody><tr><td>How you get it</td><td>Declare a local variable: <code>Song s(&quot;A&quot;);</code></td><td>Use new: <code>Song* s = new Song(&quot;A&quot;);</code></td></tr><tr><td>When it is freed</td><td>Automatically, when the scope ends</td><td>Only when delete runs (or a smart pointer runs it)</td></tr><tr><td>Speed</td><td>Very fast</td><td>Slower: the allocator has to find space</td></tr><tr><td>Size</td><td>Small and fixed per thread (often 8 MB on Linux)</td><td>Large, limited by RAM</td></tr><tr><td>Typical bug</td><td>Stack overflow from very deep recursion</td><td>Leaks, double frees, dangling pointers</td></tr></tbody></table></div>
+<p><strong>Three classic raw-pointer bugs.</strong></p>
+<ul><li><p><strong>Memory leak:</strong> memory made with new is never deleted. AddressSanitizer reports this snippet as <code>4 byte(s) leaked in 1 allocation(s)</code>.</p><div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">lost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span><span class="w">   </span><span class="c1">// made on the heap</span>
+<span class="n">lost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w">           </span><span class="c1">// the address is gone: this memory can never be freed now</span></code></pre></div></li><li><p><strong>Dangling pointer:</strong> a pointer to memory that was already freed, or to a local variable whose scope has ended. Using it is undefined behaviour. Setting a pointer to nullptr right after delete makes such a mistake easy to spot.</p></li><li><p><strong>Double free:</strong> deleting the same memory twice, as in OOP2&#39;s shallow copy.</p></li></ul>
+<p>Also pair them correctly: <code>new</code> with <code>delete</code>, and <code>new[]</code> with <code>delete[]</code>.</p>
+<p><strong>RAII (Resource Acquisition Is Initialization).</strong> Tie each resource to an object: the constructor takes it, the destructor gives it back. Destructors always run when an object goes out of scope, even when an exception is thrown, so the resource is always released. std::string, std::vector, std::lock_guard, file streams and smart pointers all work this way.</p>
+<p><strong>Smart pointers</strong> (<code>#include &lt;memory&gt;</code>).</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>unique_ptr</th><th>shared_ptr</th><th>weak_ptr</th></tr></thead><tbody><tr><td>Owners</td><td>Exactly one</td><td>Many, counted</td><td>None: it only watches</td></tr><tr><td>Copying</td><td>Not allowed, only moving</td><td>Allowed: the count goes up</td><td>Allowed</td></tr><tr><td>Frees the object</td><td>When its owner goes away</td><td>When the count drops to 0</td><td>Never</td></tr><tr><td>Use it for</td><td>The default choice for owning something</td><td>Ownership that really is shared</td><td>Breaking cycles; asking &quot;is it still alive?&quot;</td></tr><tr><td>Make it with</td><td><code>make_unique&lt;T&gt;(...)</code></td><td><code>make_shared&lt;T&gt;(...)</code></td><td>From a shared_ptr</td></tr></tbody></table></div>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Song</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">title</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Song</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">title</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Loaded "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Song</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Freed "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Song A"</span><span class="p">);</span><span class="w">   </span><span class="c1">// exactly one owner</span>
+<span class="w">        </span><span class="c1">// unique_ptr&lt;Song&gt; copy = first;                       // compile error: cannot copy</span>
+<span class="w">        </span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">move</span><span class="p">(</span><span class="n">first</span><span class="p">);</span><span class="w">                  </span><span class="c1">// ownership moves to second</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">first</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"first still owns it"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"first is empty now"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w">   </span><span class="c1">// second goes out of scope here, so Song A is freed automatically</span>
+
+<span class="w">    </span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="w"> </span><span class="n">owner1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Song B"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="w"> </span><span class="n">owner2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">owner1</span><span class="p">;</span><span class="w">                       </span><span class="c1">// two owners share it</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Owners: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">owner1</span><span class="p">.</span><span class="n">use_count</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w">   </span><span class="c1">// owner2 is gone, Song B stays alive</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Owners: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">owner1</span><span class="p">.</span><span class="n">use_count</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">weak_ptr</span><span class="o">&lt;</span><span class="n">Song</span><span class="o">&gt;</span><span class="w"> </span><span class="n">watcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">owner1</span><span class="p">;</span><span class="w">                            </span><span class="c1">// watches, does not own</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Owners with a watcher: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">owner1</span><span class="p">.</span><span class="n">use_count</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">owner1</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span><span class="w">                                             </span><span class="c1">// the last owner lets go</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">watcher</span><span class="p">.</span><span class="n">expired</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Song B is gone"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"Song B is alive"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Loaded Song A
+first is empty now
+Freed Song A
+Loaded Song B
+Owners: 2
+Owners: 1
+Owners with a watcher: 1
+Freed Song B
+Song B is gone</code></pre></div>
+<p>Copying a unique_ptr fails because its copy constructor is deleted: <code>use of deleted function &#39;std::unique_ptr&lt;...&gt;::unique_ptr(const std::unique_ptr&lt;...&gt;&amp;)&#39;</code>. A weak_ptr does not raise the count, which is why the third line still says 1.</p>
+<figure class="diagram"><a class="zoom" href="../img/oops/06.png" aria-label="Open diagram full screen: shared_ptr and weak_ptr · two owners and one watcher"><img src="../img/oops/06.png" alt="shared_ptr and weak_ptr · two owners and one watcher" width="672" height="311" loading="lazy" decoding="async"></a><figcaption>shared_ptr and weak_ptr · two owners and one watcher<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
+<p>The picture shows two owners and one watcher at the same moment. The shared_ptrs raise the owner count; the weak_ptr is counted separately and never keeps Song B alive.</p>
+<p><strong>Why weak_ptr exists: cycles.</strong> If A holds a shared_ptr to B and B holds one to A, each keeps the other&#39;s count above 0, so neither is ever freed. Make one of the two links a weak_ptr.</p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="w"> </span><span class="n">friendStrong</span><span class="p">;</span><span class="w">   </span><span class="c1">// strong link: owns the friend</span>
+<span class="w">    </span><span class="n">weak_ptr</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="w"> </span><span class="n">friendWeak</span><span class="p">;</span><span class="w">       </span><span class="c1">// weak link: only watches the friend</span>
+<span class="w">    </span><span class="n">Person</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Person</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Freed "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"A"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"B"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">friendStrong</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">           </span><span class="c1">// A owns B</span>
+<span class="w">        </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">friendStrong</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">           </span><span class="c1">// B owns A: a cycle, neither count reaches 0</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"After strong cycle</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"C"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">Person</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"D"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">c</span><span class="o">-&gt;</span><span class="n">friendStrong</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">           </span><span class="c1">// C owns D</span>
+<span class="w">        </span><span class="n">d</span><span class="o">-&gt;</span><span class="n">friendWeak</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w">             </span><span class="c1">// D only watches C: no cycle of owners</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"After weak link</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>After strong cycle
+Freed C
+Freed D
+After weak link</code></pre></div>
+<p>A and B are never freed; AddressSanitizer reports them as leaked. C and D are freed as soon as their block ends.</p>
+<h2 id="oop8-predict-the-output-questions">OOP8. Predict-the-output questions</h2>
+<p>Interviewers often show a short program and ask what it prints. Try each one before reading the answer. Every answer below is the real output from g++ on a 64-bit Linux machine.</p>
+<p><strong>1. A virtual call inside a constructor.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Base</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">hello</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w">                                   </span><span class="c1">// virtual call inside a constructor</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hello</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Base hello</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Base</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">hello</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Derived hello</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Derived</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="n">hello</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Base hello
+Derived hello</code></pre></div>
+<p>Why: while Base&#39;s constructor runs, the Derived part does not exist yet, so the object counts as a Base and the call goes to Base::hello. After construction, the same call goes to Derived::hello.</p>
+<p><strong>2. Object sizes.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Empty</span><span class="w"> </span><span class="p">{};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Plain</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w">                </span><span class="c1">// normal functions add nothing to the size</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">WithVirtual</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w">        </span><span class="c1">// adds a hidden vptr</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Empty</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Plain</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">WithVirtual</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>1 4 16</code></pre></div>
+<p>Why: an empty class takes 1 byte so every object has its own address. Plain is just its int (4 bytes). WithVirtual holds an 8-byte vptr plus the 4-byte int, and the compiler pads it to 16 so the pointer stays lined up on an 8-byte boundary.</p>
+<p><strong>3. Pass by value vs by reference.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Tracker</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Tracker</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"made</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Tracker</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Tracker</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"copied</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">byValue</span><span class="p">(</span><span class="n">Tracker</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w">            </span><span class="c1">// gets its own copy</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">byReference</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Tracker</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// uses the original, no copy</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Tracker</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">    </span><span class="n">byValue</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="w">    </span><span class="n">byReference</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>made
+copied</code></pre></div>
+<p>Why: passing by value calls the copy constructor; passing by reference copies nothing. That is why big objects are passed as <code>const T&amp;</code>.</p>
+<p><strong>4. A member object.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Engine</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Engine</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Engine on</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Engine</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Engine off</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Engine</span><span class="w"> </span><span class="n">engine</span><span class="p">;</span><span class="w">                    </span><span class="c1">// a member object (composition)</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Car</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Car ready</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Car</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Car parked</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Car</span><span class="w"> </span><span class="n">car</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Engine on
+Car ready
+Car parked
+Engine off</code></pre></div>
+<p>Why: members are built before the class&#39;s own constructor body runs, and destroyed after its destructor body, the same pattern as parent and child in OOP4.</p>
+<p><strong>5. Hiding is not overriding.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Parent</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello from Parent</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Parent</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello from Child</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// hides Parent::greet (not virtual)</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Child</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Parent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="w">    </span><span class="n">c</span><span class="p">.</span><span class="n">greet</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ref</span><span class="p">.</span><span class="n">greet</span><span class="p">();</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>Hello from Child
+Hello from Parent</code></pre></div>
+<p>Why: greet is not virtual, so the compiler picks the function from the type of the reference, not the real object. Make it virtual and both lines say Child.</p>
+<p><strong>6. A copy does not run the normal constructor.</strong></p>
+<div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Counter</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">made</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Counter</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// each new object gets the next number</span>
+<span class="w">        </span><span class="n">made</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">made</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">Counter</span><span class="o">::</span><span class="n">made</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Counter</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Counter</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                    </span><span class="c1">// a copy: the copy constructor runs, not Counter()</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"made = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Counter</span><span class="o">::</span><span class="n">made</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", c.id = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></div>
+<p>Output:</p>
+<div class="code"><div class="code-bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code>made = 2, c.id = 1</code></pre></div>
+<p>Why: only a and b ran Counter(). c was built by the copy constructor the compiler wrote, which copied a&#39;s id (1) and never touched the counter.</p>
+<h2 id="quick-fire-questions">Quick-fire questions</h2>
+<p>These are the one-minute questions that come up inside technical rounds. Cover the answer, say yours out loud, then check. Each one points to its section for the full story.</p>
+<p><strong>1. What are the four pillars of OOP?</strong> Encapsulation (keep data private behind safe functions), abstraction (show what, hide how), inheritance (reuse a parent class) and polymorphism (one call, many forms). (<a href="#oop3-encapsulation-and-abstraction">OOP3</a>)</p>
+<p><strong>2. Class vs object?</strong> A class is the blueprint; an object is a real instance built from it, with its own copy of the data. (<a href="#oop1-classes-and-objects">OOP1</a>)</p>
+<p><strong>3. struct vs class in C++?</strong> The same thing, except the default: struct members and base classes are public by default, class ones private. (<a href="#oop1-classes-and-objects">OOP1</a>)</p>
+<p><strong>4. Why is an empty class 1 byte?</strong> So that two different objects never have the same address. (<a href="#oop1-classes-and-objects">OOP1</a>)</p>
+<p><strong>5. What is the this pointer?</strong> A hidden pointer, inside every non-static member function, to the object that called it. (<a href="#oop1-classes-and-objects">OOP1</a>)</p>
+<p><strong>6. Types of constructors?</strong> Default, parameterized, copy and (since C++11) move. A class has many constructors but only one destructor. (<a href="#oop2-constructors-and-destructors">OOP2</a>)</p>
+<p><strong>7. When is the copy constructor called?</strong> When an object is made from another (<code>Box c = b;</code>), passed by value, or returned by value (often skipped by copy elision). (<a href="#oop2-constructors-and-destructors">OOP2</a>)</p>
+<p><strong>8. Why does the copy constructor take <code>const T&amp;</code>?</strong> Taking it by value would need a copy to make the copy, calling itself forever; the compiler refuses it. (<a href="#oop2-constructors-and-destructors">OOP2</a>)</p>
+<p><strong>9. Shallow vs deep copy?</strong> A shallow copy copies pointer addresses, so two objects share memory; a deep copy gives the new object its own memory with the same values. (<a href="#oop2-constructors-and-destructors">OOP2</a>)</p>
+<p><strong>10. What is the rule of three?</strong> If a class needs its own destructor, copy constructor or copy assignment, it needs all three. Add move constructor and move assignment for the rule of five. (<a href="#oop2-constructors-and-destructors">OOP2</a>)</p>
+<p><strong>11. Encapsulation vs abstraction?</strong> Encapsulation hides the data (who may touch it); abstraction hides the details (what the user needs to know). (<a href="#oop3-encapsulation-and-abstraction">OOP3</a>)</p>
+<p><strong>12. What is an abstract class?</strong> A class with at least one pure virtual function (<code>= 0</code>). You cannot create its objects, but you can use pointers and references to it. (<a href="#oop3-encapsulation-and-abstraction">OOP3</a>)</p>
+<p><strong>13. Abstract class vs interface?</strong> An abstract class may have data and functions with bodies; an interface (a pure abstract class in C++) has only pure virtual functions. (<a href="#oop3-encapsulation-and-abstraction">OOP3</a>)</p>
+<p><strong>14. Types of inheritance?</strong> Single, multilevel, multiple, hierarchical and hybrid. (<a href="#oop4-inheritance">OOP4</a>)</p>
+<p><strong>15. Constructor and destructor order with inheritance?</strong> Parent constructor first, then child; child destructor first, then parent. (<a href="#oop4-inheritance">OOP4</a>)</p>
+<p><strong>16. What is the diamond problem?</strong> A class inherits from two parents that share one grandparent, so it holds two copies of the grandparent and names become ambiguous. Virtual inheritance keeps one shared copy. (<a href="#oop4-inheritance">OOP4</a>)</p>
+<p><strong>17. IS-A vs HAS-A?</strong> IS-A is inheritance (a Car is a Vehicle); HAS-A is composition (a Car has an Engine as a member). (<a href="#oop4-inheritance">OOP4</a>)</p>
+<p><strong>18. Overloading vs overriding?</strong> Overloading: same name, different parameters, chosen at compile time. Overriding: a child replaces a parent&#39;s virtual function with the same signature, chosen at run time. (<a href="#oop5-polymorphism">OOP5</a>)</p>
+<p><strong>19. How do virtual functions work?</strong> Each class with virtual functions has a vtable of function addresses; each object holds a vptr to its class&#39;s vtable; a call goes through the vptr to the right slot. (<a href="#oop5-polymorphism">OOP5</a>)</p>
+<p><strong>20. Why make a destructor virtual?</strong> So that deleting a child through a parent pointer runs the child&#39;s destructor too; otherwise it is undefined behaviour and the child&#39;s cleanup is skipped. (<a href="#oop5-polymorphism">OOP5</a>)</p>
+<p><strong>21. Can a constructor be virtual?</strong> No. The object is still being built and the constructor itself sets the vptr; use a virtual clone() to copy an unknown type. (<a href="#oop5-polymorphism">OOP5</a>)</p>
+<p><strong>22. What is object slicing?</strong> Copying a child object into a parent object by value keeps only the parent part, so the child&#39;s overrides are lost. (<a href="#oop5-polymorphism">OOP5</a>)</p>
+<p><strong>23. Which operators cannot be overloaded?</strong> <code>::</code>, <code>.</code>, <code>.*</code>, <code>?:</code> and <code>sizeof</code>. (<a href="#oop5-polymorphism">OOP5</a>)</p>
+<p><strong>24. What is a static member?</strong> One copy shared by the whole class. A static function belongs to the class, has no this, and can read only static members. (<a href="#oop6-static-const-friend-and-other-keywords">OOP6</a>)</p>
+<p><strong>25. What is a friend function?</strong> A non-member function that a class allows to read its private members; friendship is not inherited and not mutual. (<a href="#oop6-static-const-friend-and-other-keywords">OOP6</a>)</p>
+<p><strong>26. What is a const member function?</strong> One that promises not to change the object; const objects and const references can call only these. (<a href="#oop6-static-const-friend-and-other-keywords">OOP6</a>)</p>
+<p><strong>27. Stack vs heap?</strong> The stack holds local variables and frees them automatically; the heap holds what new makes and frees it only on delete. (<a href="#oop7-memory-and-smart-pointers">OOP7</a>)</p>
+<p><strong>28. Memory leak vs dangling pointer?</strong> A leak is heap memory never freed; a dangling pointer points to memory that has already been freed. (<a href="#oop7-memory-and-smart-pointers">OOP7</a>)</p>
+<p><strong>29. unique_ptr vs shared_ptr vs weak_ptr?</strong> unique_ptr has one owner and can only be moved; shared_ptr counts owners and frees at zero; weak_ptr watches without owning and breaks cycles. (<a href="#oop7-memory-and-smart-pointers">OOP7</a>)</p>
+<p><strong>30. What is RAII?</strong> Tie a resource to an object&#39;s lifetime: the constructor takes it and the destructor releases it, so cleanup always happens. (<a href="#oop7-memory-and-smart-pointers">OOP7</a>)</p>
+<h2 id="study-plan-and-last-day-checklist">Study plan and last-day checklist</h2>
+<p>To learn this guide, plan 3 days at 2 to 3 hours a day. Type every program yourself and predict its output before you run it; reading code alone won&#39;t stick.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Day</th><th>Read</th><th>Practise</th></tr></thead><tbody><tr><td>1</td><td>Start here, OOP1 to OOP3</td><td>Write the Student and BankAccount classes from memory; explain encapsulation vs abstraction with them</td></tr><tr><td>2</td><td>OOP4 and OOP5</td><td>Draw the diamond and the vtable from memory; explain overloading vs overriding with your own example</td></tr><tr><td>3</td><td>OOP6 to OOP8, quick-fire</td><td>Predict all six OOP8 outputs without looking; answer all 30 quick-fire questions out loud</td></tr></tbody></table></div>
+<p><strong>The night before.</strong></p>
+<ul><li class="task"><label><input type="checkbox" data-key="oops-1"><span>I can explain the four pillars with one C++ example each.</span></label></li><li class="task"><label><input type="checkbox" data-key="oops-2"><span>I can write a copy constructor and explain shallow vs deep copy.</span></label></li><li class="task"><label><input type="checkbox" data-key="oops-3"><span>I can explain overloading vs overriding, and how the vtable finds the right function.</span></label></li><li class="task"><label><input type="checkbox" data-key="oops-4"><span>I can explain the diamond problem and how virtual inheritance fixes it.</span></label></li><li class="task"><label><input type="checkbox" data-key="oops-5"><span>I know why a parent class needs a virtual destructor.</span></label></li><li class="task"><label><input type="checkbox" data-key="oops-6"><span>I can compare unique_ptr, shared_ptr and weak_ptr, and say when to use each.</span></label></li></ul>
+<p><strong>More practice (optional).</strong> LearnCpp.com covers every topic here in more depth, for free. For later, <em>Effective C++</em> and <em>Effective Modern C++</em> by Scott Meyers are the classic books on writing C++ well.</p>
+
+  <footer class="doc-foot">
+    <a href="#top">Back to top ↑</a>
+    <a href="../os/">Next: Operating Systems →</a>
+  </footer>
+</main>
+<button type="button" class="to-top" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Diagram">
+  <div class="lb-bar"><span class="lb-cap"></span><button type="button" class="icon-btn lb-close" aria-label="Close">✕</button></div>
+  <div class="lb-scroll"><img alt=""></div>
+  <p class="lb-hint">Swipe to move around. Tap to switch between zoomed in and the whole diagram.</p>
+</div>
+<script src="../assets/app.js?v=62fc08eb" defer></script>
+</body>
+</html>

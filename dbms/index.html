@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var t=localStorage.getItem('prep-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=64c49f62">
+<link rel="stylesheet" href="../assets/style.css?v=62fc08eb">
 
 </head>
 <body class="guide">
@@ -63,6 +63,9 @@
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Key</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Super key</td><td>Any set of columns that uniquely identifies a row</td><td>{roll_no}, {email}, {roll_no, name}</td></tr><tr><td>Candidate key</td><td>A super key with no extra columns (minimal)</td><td>{roll_no}, {email}, {phone}</td></tr><tr><td>Primary key</td><td>The one candidate key you choose; unique and never NULL; one per table</td><td>roll_no</td></tr><tr><td>Alternate key</td><td>The candidate keys you didn&#39;t choose</td><td>email, phone</td></tr><tr><td>Foreign key</td><td>A column that refers to the primary key of another table</td><td>dept_id refers to Department(dept_id)</td></tr><tr><td>Composite key</td><td>A key made of two or more columns</td><td>(roll_no, course_id) in an Enrollment table</td></tr><tr><td>Unique key</td><td>Values must be unique, but NULL is allowed</td><td>email</td></tr><tr><td>Surrogate key</td><td>A made-up ID with no real-world meaning, usually auto-increment</td><td>id = 1, 2, 3 ...</td></tr></tbody></table></div>
 <p>Every candidate key is a super key, but not every super key is a candidate key. On NULLs in a unique column: MySQL and PostgreSQL allow many NULLs, while SQL Server allows only one.</p>
 <p><strong>Integrity constraints.</strong> <strong>Domain constraint:</strong> a value must fit the column&#39;s type and rules (<code>CHECK (age &gt;= 18)</code>). <strong>Entity integrity:</strong> a primary key can never be NULL. <strong>Referential integrity:</strong> a foreign key must match an existing primary key, or be NULL. When the referenced row is deleted, the foreign key&#39;s rule decides what happens: <code>ON DELETE CASCADE</code> deletes the child rows too, <code>SET NULL</code> clears the link, and <code>RESTRICT</code> blocks the delete.</p>
+<p><strong>Relational algebra</strong> is the maths behind SQL. Each operation takes tables and returns a table, so operations can be chained.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Operation</th><th>Symbol</th><th>What it does</th><th>SQL equivalent</th></tr></thead><tbody><tr><td>Selection</td><td>σ</td><td>Keeps the rows that match a condition</td><td>WHERE</td></tr><tr><td>Projection</td><td>π</td><td>Keeps only some columns</td><td>SELECT col1, col2</td></tr><tr><td>Union</td><td>∪</td><td>Rows in either table</td><td>UNION</td></tr><tr><td>Set difference</td><td>−</td><td>Rows in the first table but not in the second</td><td>EXCEPT</td></tr><tr><td>Cartesian product</td><td>×</td><td>Every row of one table paired with every row of the other</td><td>CROSS JOIN</td></tr><tr><td>Rename</td><td>ρ</td><td>Gives a table or column a new name</td><td>AS</td></tr><tr><td>Join</td><td>⋈</td><td>A Cartesian product followed by a selection on matching columns</td><td>JOIN ... ON</td></tr><tr><td>Intersection</td><td>∩</td><td>Rows in both tables</td><td>INTERSECT</td></tr></tbody></table></div>
+<p>The first six are the basic operations; join and intersection can be built from them (A ∩ B = A − (A − B)). One difference from SQL: relational algebra works on sets, so projection removes duplicate rows, while SQL keeps duplicates unless you write DISTINCT. For example, π name (σ salary &gt; 80000 (Employee)) is <code>SELECT DISTINCT name FROM Employee WHERE salary &gt; 80000;</code>.</p>
 <h2 id="db2-the-er-model">DB2. The ER model</h2>
 <p>An ER (entity-relationship) diagram is a picture of the data before you build tables. It shows the things (entities), their properties (attributes) and how they connect (relationships).</p>
 <figure class="diagram"><a class="zoom" href="../img/cs/12.png" aria-label="Open diagram full screen: ER diagram in Chen notation"><img src="../img/cs/12.png" alt="ER diagram in Chen notation" width="672" height="304" loading="lazy" decoding="async"></a><figcaption>ER diagram in Chen notation<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
@@ -161,6 +164,6 @@ Enrollment(roll_no FK, course_id FK, grade)   primary key: (roll_no, course_id)<
   <div class="lb-scroll"><img alt=""></div>
   <p class="lb-hint">Swipe to move around. Tap to switch between zoomed in and the whole diagram.</p>
 </div>
-<script src="../assets/app.js?v=64c49f62" defer></script>
+<script src="../assets/app.js?v=62fc08eb" defer></script>
 </body>
 </html>

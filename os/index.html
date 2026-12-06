@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var t=localStorage.getItem('prep-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=64c49f62">
+<link rel="stylesheet" href="../assets/style.css?v=62fc08eb">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 </head>
 <body class="guide">
@@ -77,6 +77,7 @@
 <p>Real example: Chrome runs tabs as separate processes, so one crashed tab doesn&#39;t kill the browser. A web server often uses one thread per request, because threads are cheap and share caches.</p>
 <p><strong>Context switch.</strong> Switching the CPU from one process to another: save the running process&#39;s registers and program counter into its PCB, then load the next one&#39;s. No useful work happens during a switch, so it is pure overhead.</p>
 <p><strong>User-level vs kernel-level threads.</strong> User-level threads are managed by a library, so they are fast, but the kernel doesn&#39;t know about them; if one blocks, the whole group can block. Kernel-level threads are managed by the OS, so they can run on different CPU cores at the same time. Linux and Windows map each user thread to one kernel thread (the one-to-one model). The other models are many-to-one and many-to-many.</p>
+<p><strong>Concurrency vs parallelism.</strong> Concurrency means several tasks are in progress during the same period and take turns on the CPU; on one core, the OS switches between them so fast that they seem to run together. Parallelism means tasks really run at the same instant, on different cores. A single-core machine can be concurrent but never parallel; 4 threads on a 4-core CPU can be both. In short, concurrency is about dealing with many things at once, and parallelism is about doing many things at once.</p>
 <p><strong>fork(), exec() and wait().</strong> <code>fork()</code> creates a child process that is a copy of the parent. It returns 0 in the child, the child&#39;s PID in the parent, and −1 if it fails. <code>exec()</code> replaces the current process&#39;s program with a new one. <code>wait()</code> makes the parent pause until a child finishes.</p>
 <div class="code"><div class="code-bar"><span>C++</span><button type="button" class="copy">Copy</button></div><pre class="hl" tabindex="0"><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
@@ -299,6 +300,6 @@ Fault:   F  F  F  F     F     F        F</code></pre></div>
   <div class="lb-scroll"><img alt=""></div>
   <p class="lb-hint">Swipe to move around. Tap to switch between zoomed in and the whole diagram.</p>
 </div>
-<script src="../assets/app.js?v=64c49f62" defer></script>
+<script src="../assets/app.js?v=62fc08eb" defer></script>
 </body>
 </html>

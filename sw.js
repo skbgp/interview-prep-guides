@@ -1,5 +1,5 @@
 // Offline support: pages are network-first (so updates show up), everything else cache-first.
-const CACHE = 'sde-prep-64c49f62';
+const CACHE = 'sde-prep-62fc08eb';
 const FILES = [
  "./",
  "./assets/app.js",
@@ -45,6 +45,12 @@ const FILES = [
  "./img/cs/16.png",
  "./img/cs/17.png",
  "./img/cs/18.png",
+ "./img/oops/01.png",
+ "./img/oops/02.png",
+ "./img/oops/03.png",
+ "./img/oops/04.png",
+ "./img/oops/05.png",
+ "./img/oops/06.png",
  "./img/system-design/01.png",
  "./img/system-design/02.png",
  "./img/system-design/03.png",
@@ -68,6 +74,7 @@ const FILES = [
  "./img/system-design/21.png",
  "./manifest.webmanifest",
  "./system-design/",
+ "./oops/",
  "./os/",
  "./cn/",
  "./dbms/",
