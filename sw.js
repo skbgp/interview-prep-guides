@@ -1,5 +1,5 @@
 // Offline support: pages are network-first (so updates show up), everything else cache-first.
-const CACHE = 'sde-prep-686e2085';
+const CACHE = 'sde-prep-9b7303c4';
 const FILES = [
  "./",
  "./README.md",

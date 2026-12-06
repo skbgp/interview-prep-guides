@@ -103,6 +103,18 @@ body.toc-open { overflow: hidden; }
   background: var(--code-bg); border: 1px solid var(--line); overflow-wrap: anywhere;
 }
 
+/* part labels (Part A, Part B...) */
+.doc .part-label {
+  margin: 3em 0 0; padding-top: 1.1em; border-top: 2px solid var(--accent);
+  color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+}
+.doc .part-label + h2 { margin-top: .35em; padding-top: 0; border-top: 0; }
+.toc li.toc-part {
+  margin: 14px 12px 4px; color: var(--accent); font-size: .72rem; font-weight: 700;
+  letter-spacing: .05em; text-transform: uppercase;
+}
+.toc li.toc-part:first-child { margin-top: 6px; }
+
 /* tables: scroll sideways inside their own box */
 .table-wrap {
   margin: 1.1em calc(-1 * var(--pad)); padding: 0 var(--pad);

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var t=localStorage.getItem('prep-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=686e2085">
+<link rel="stylesheet" href="../assets/style.css?v=9b7303c4">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 </head>
 <body class="guide">
@@ -31,6 +31,7 @@
 <nav id="toc" class="toc" aria-label="Contents">
   <div class="toc-head"><strong>Contents</strong><button type="button" class="icon-btn toc-close" aria-label="Close contents">✕</button></div>
   <ol><li><a href="#start-here-what-fresher-interviews-ask">Start here: what fresher interviews ask</a></li>
+<li class="toc-part">Operating systems (OS1 to OS7)</li>
 <li><a href="#os1-operating-system-basics">OS1. Operating system basics</a></li>
 <li><a href="#os2-processes-and-threads">OS2. Processes and threads</a></li>
 <li><a href="#os3-cpu-scheduling">OS3. CPU scheduling</a></li>
@@ -38,17 +39,20 @@
 <li><a href="#os5-deadlock">OS5. Deadlock</a></li>
 <li><a href="#os6-memory-management">OS6. Memory management</a></li>
 <li><a href="#os7-files-and-disks">OS7. Files and disks</a></li>
+<li class="toc-part">Computer networks (CN1 to CN6)</li>
 <li><a href="#cn1-network-basics">CN1. Network basics</a></li>
 <li><a href="#cn2-the-osi-model-in-detail">CN2. The OSI model in detail</a></li>
 <li><a href="#cn3-ip-addressing-and-subnetting">CN3. IP addressing and subnetting</a></li>
 <li><a href="#cn4-transport-layer-tcp-and-udp">CN4. Transport layer: TCP and UDP</a></li>
 <li><a href="#cn5-application-layer-dns-http-https-dhcp-and-email">CN5. Application layer: DNS, HTTP, HTTPS, DHCP and email</a></li>
 <li><a href="#cn6-what-happens-when-you-type-a-url-and-routing">CN6. What happens when you type a URL, and routing</a></li>
+<li class="toc-part">DBMS (DB1 to DB5)</li>
 <li><a href="#db1-dbms-basics">DB1. DBMS basics</a></li>
 <li><a href="#db2-the-er-model">DB2. The ER model</a></li>
 <li><a href="#db3-normalization">DB3. Normalization</a></li>
 <li><a href="#db4-transactions-and-concurrency-control">DB4. Transactions and concurrency control</a></li>
 <li><a href="#db5-indexing">DB5. Indexing</a></li>
+<li class="toc-part">SQL (SQL1 to SQL5)</li>
 <li><a href="#sql1-sql-basics">SQL1. SQL basics</a></li>
 <li><a href="#sql2-joins">SQL2. Joins</a></li>
 <li><a href="#sql3-union-and-set-operations-subqueries-ctes-and-views">SQL3. UNION and set operations, subqueries, CTEs and views</a></li>
@@ -56,7 +60,7 @@
 <li><a href="#sql5-top-interview-queries-solved-and-tested">SQL5. Top interview queries, solved and tested</a></li>
 <li><a href="#quick-fire-questions">Quick-fire questions</a></li>
 <li><a href="#study-plan-and-last-day-checklist">Study plan and last-day checklist</a></li></ol>
-  <a class="toc-other" href="../system-design/">Other guide: System Design for SDE-1 →</a>
+  <a class="toc-other" href="../system-design/">Other guide: System Design for Freshers →</a>
 </nav>
 <main class="doc" id="top">
   <div class="doc-head">
@@ -69,7 +73,7 @@
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Subject</th><th>Most asked topics</th><th>A typical question</th></tr></thead><tbody><tr><td>OS</td><td>Process vs thread, scheduling, mutex and semaphore, deadlock, paging and virtual memory</td><td>&quot;What is a deadlock, and how do you prevent it?&quot;</td></tr><tr><td>CN</td><td>OSI and TCP/IP layers, TCP vs UDP, the handshake, IP and subnetting, DNS, HTTP and HTTPS</td><td>&quot;Explain what each OSI layer does.&quot;</td></tr><tr><td>DBMS</td><td>Keys, normalization, ACID, transactions and isolation levels, indexing</td><td>&quot;What is 3NF, and why normalize?&quot;</td></tr><tr><td>SQL</td><td>Joins, GROUP BY and HAVING, UNION, subqueries, window functions</td><td>&quot;Find the second highest salary.&quot;</td></tr></tbody></table></div>
 <p>The guide has four parts: OS (OS1 to OS7), Computer Networks (CN1 to CN6), DBMS (DB1 to DB5) and SQL (SQL1 to SQL5), then quick-fire questions and a study plan.</p>
 <p>Every worked example was checked by running code: the scheduling chart, page replacement, Banker&#39;s algorithm, disk scheduling and subnetting. Every SQL query was run on the sample tables, and the results shown are the real outputs. The SQL uses standard syntax that works in MySQL 8 and PostgreSQL; where the two differ, the guide says so.</p>
-<h2 id="os1-operating-system-basics">OS1. Operating system basics</h2>
+<p class="part-label">Operating systems (OS1 to OS7)</p><h2 id="os1-operating-system-basics">OS1. Operating system basics</h2>
 <p>An operating system (OS) is the program that manages the computer&#39;s hardware and lets many programs share it safely. It decides which program runs on the CPU, gives each program its memory, stores files, and talks to devices.</p>
 <p><strong>The six jobs of an OS.</strong> Process management (creating, scheduling and ending programs). Memory management (who gets which part of RAM). File management (storing and finding files). Device management (keyboard, disk, network). Protection (one program can&#39;t harm another). And a user interface (a shell or a desktop).</p>
 <figure class="diagram"><a class="zoom" href="../img/os-cn-dbms-sql/01.png" aria-label="Open diagram full screen: layers of a computer system"><img src="../img/os-cn-dbms-sql/01.png" alt="layers of a computer system" width="672" height="346" loading="lazy" decoding="async"></a><figcaption>layers of a computer system<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
@@ -276,7 +280,7 @@ Fault:   F  F  F  F     F     F        F</code></pre></div>
 <p><strong>RAID (several disks working as one).</strong></p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Level</th><th>Idea</th><th>Survives</th></tr></thead><tbody><tr><td>RAID 0</td><td>Striping: data split across disks</td><td>No disk failure (fast, but no safety)</td></tr><tr><td>RAID 1</td><td>Mirroring: every disk has a copy</td><td>One disk failing</td></tr><tr><td>RAID 5</td><td>Striping plus parity spread across all disks</td><td>One disk failing</td></tr><tr><td>RAID 6</td><td>Like RAID 5, with two parity blocks</td><td>Two disks failing</td></tr><tr><td>RAID 10</td><td>Mirrored pairs, then striped</td><td>One disk per mirrored pair</td></tr></tbody></table></div>
 <p><strong>Directory structures.</strong> Single-level (all files in one folder), two-level (one folder per user), tree (folders inside folders, used everywhere today), and acyclic graph (a tree plus links, so a file can appear in two folders).</p>
-<h2 id="cn1-network-basics">CN1. Network basics</h2>
+<p class="part-label">Computer networks (CN1 to CN6)</p><h2 id="cn1-network-basics">CN1. Network basics</h2>
 <p>A computer network is a set of devices connected so they can share data. The internet is a network of networks.</p>
 <p><strong>Types by size.</strong> <strong>PAN</strong> (personal area network): your phone and earbuds over Bluetooth. <strong>LAN</strong> (local area network): a home, office or campus. <strong>MAN</strong> (metropolitan area network): a city. <strong>WAN</strong> (wide area network): across countries; the internet is the biggest WAN.</p>
 <figure class="diagram"><a class="zoom" href="../img/os-cn-dbms-sql/06.png" aria-label="Open diagram full screen: a small network and where each device sits"><img src="../img/os-cn-dbms-sql/06.png" alt="a small network and where each device sits" width="672" height="243" loading="lazy" decoding="async"></a><figcaption>a small network and where each device sits<span class="tap-hint"> · tap to zoom</span></figcaption></figure>
@@ -380,7 +384,7 @@ Network (AND)  = 11000000.10101000.00000001.01|000000  = 192.168.1.64</code></pr
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Kind</th><th>How it works</th><th>Algorithm</th><th>Example</th></tr></thead><tbody><tr><td>Distance vector</td><td>Each router shares its table with its neighbours only; &quot;I can reach X in 3 hops&quot;</td><td>Bellman-Ford</td><td>RIP (uses hop count)</td></tr><tr><td>Link state</td><td>Each router learns the full map of the network, then computes the best paths itself</td><td>Dijkstra&#39;s shortest path</td><td>OSPF</td></tr><tr><td>Path vector</td><td>Routes between whole organisations&#39; networks (autonomous systems), choosing paths by policy</td><td>Path vector</td><td>BGP, which runs the internet&#39;s core</td></tr></tbody></table></div>
 <p>Distance vector can suffer from the <strong>count-to-infinity</strong> problem, where bad news about a broken link spreads slowly. <strong>Split horizon</strong> (don&#39;t advertise a route back to the router you learned it from) helps.</p>
 <p><strong>ICMP and handy tools.</strong> <strong>ICMP</strong> carries error and control messages for IP. <code>ping</code> sends ICMP echo requests to check that a host is reachable and to measure round-trip time. <code>traceroute</code> (or <code>tracert</code> on Windows) finds the routers on the path by sending packets with TTL = 1, 2, 3 and so on; each router that drops a packet at TTL 0 reports back. <code>nslookup</code> or <code>dig</code> query DNS, <code>netstat</code> or <code>ss</code> list open connections and ports, and <code>curl</code> makes HTTP requests from the terminal.</p>
-<h2 id="db1-dbms-basics">DB1. DBMS basics</h2>
+<p class="part-label">DBMS (DB1 to DB5)</p><h2 id="db1-dbms-basics">DB1. DBMS basics</h2>
 <p>A DBMS (database management system) is software that stores data and lets many users read and change it safely, quickly and consistently. MySQL, PostgreSQL, Oracle and SQL Server are examples.</p>
 <p><strong>Why not just use files?</strong></p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Problem</th><th>With plain files</th><th>With a DBMS</th></tr></thead><tbody><tr><td>Duplicate data</td><td>The same data is copied into many files</td><td>Stored once, shared</td></tr><tr><td>Inconsistency</td><td>Copies drift apart</td><td>Constraints keep data correct</td></tr><tr><td>Many users at once</td><td>Two writers can corrupt a file</td><td>Transactions and locks handle it</td></tr><tr><td>Finding data</td><td>Write a program for every question</td><td>Ask in SQL</td></tr><tr><td>Security</td><td>All or nothing</td><td>Permissions per user, table or column</td></tr><tr><td>Crashes</td><td>Data can be half-written</td><td>Logs and recovery restore a correct state</td></tr></tbody></table></div>
@@ -462,7 +466,7 @@ Enrollment(roll_no FK, course_id FK, grade)   primary key: (roll_no, course_id)<
 <p><strong>When indexes hurt.</strong> Every index slows down INSERT, UPDATE and DELETE, because the index must change too, and each one takes disk space. An index on a column with very few distinct values (like a true/false flag) rarely helps. Index the columns you filter, join, sort or group by, especially those with many distinct values.</p>
 <p><strong>Queries that can&#39;t use an index.</strong> Wrapping the column in a function, like <code>WHERE YEAR(join_date) = 2024</code> (rewrite it as <code>join_date &gt;= &#39;2024-01-01&#39; AND join_date &lt; &#39;2025-01-01&#39;</code>). A leading wildcard, like <code>LIKE &#39;%son&#39;</code>. Comparing a column to a value of a different type. Use <code>EXPLAIN</code> before a query to see whether the database plans to use an index.</p>
 <p><strong>Hashing as a file organisation.</strong> Rows are placed in buckets by a hash of the key. <strong>Static hashing</strong> has a fixed number of buckets, so overflow chains grow as data grows. <strong>Dynamic (extendible) hashing</strong> splits buckets as needed, keeping lookups fast.</p>
-<h2 id="sql1-sql-basics">SQL1. SQL basics</h2>
+<p class="part-label">SQL (SQL1 to SQL5)</p><h2 id="sql1-sql-basics">SQL1. SQL basics</h2>
 <p>SQL is the language for asking a relational database questions and changing its data. Every query in this part was run on the sample tables below, and the results shown are the real outputs.</p>
 <p><strong>Kinds of SQL commands.</strong></p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Group</th><th>Purpose</th><th>Commands</th></tr></thead><tbody><tr><td>DDL (data definition)</td><td>Create and change structure</td><td>CREATE, ALTER, DROP, TRUNCATE, RENAME</td></tr><tr><td>DML (data manipulation)</td><td>Change the data</td><td>INSERT, UPDATE, DELETE</td></tr><tr><td>DQL (data query)</td><td>Read the data</td><td>SELECT</td></tr><tr><td>DCL (data control)</td><td>Permissions</td><td>GRANT, REVOKE</td></tr><tr><td>TCL (transaction control)</td><td>Transactions</td><td>COMMIT, ROLLBACK, SAVEPOINT</td></tr></tbody></table></div>
@@ -836,7 +840,7 @@ Enrollment(roll_no FK, course_id FK, grade)   primary key: (roll_no, course_id)<
 
   <footer class="doc-foot">
     <a href="#top">Back to top ↑</a>
-    <a href="../system-design/">Next: System Design for SDE-1 →</a>
+    <a href="../system-design/">Next: System Design for Freshers →</a>
   </footer>
 </main>
 <button type="button" class="to-top" aria-label="Back to top" hidden>
@@ -846,6 +850,6 @@ Enrollment(roll_no FK, course_id FK, grade)   primary key: (roll_no, course_id)<
   <div class="lb-scroll"><img alt=""></div>
   <p class="lb-hint">Swipe to move around. Tap to switch between zoomed in and the whole diagram.</p>
 </div>
-<script src="../assets/app.js?v=686e2085" defer></script>
+<script src="../assets/app.js?v=9b7303c4" defer></script>
 </body>
 </html>
